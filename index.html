@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1600">
+<title>CompAI — EY Olympiad Finals 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0a0a0f;font-family:'Inter',sans-serif;overflow:hidden;width:100vw;height:100vh;}
+
+/* ── SLIDE ENGINE ── */
+.deck{width:100vw;height:100vh;position:relative;}
+.slide{position:absolute;inset:0;width:1600px;height:900px;transform-origin:top left;display:none;overflow:hidden;}
+.slide.active{display:block;}
+
+/* ── BACKGROUND — exact Round 1 style ── */
+.bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 70% at 10% 50%, #1c0a35 0%, transparent 55%),
+    radial-gradient(ellipse 55% 65% at 88% 15%, #2e1a00 0%, transparent 50%),
+    radial-gradient(ellipse 45% 55% at 78% 90%, #1f0d00 0%, transparent 50%),
+    linear-gradient(140deg, #0f0515 0%, #1a0a0a 45%, #0d0c08 75%, #080700 100%);
+}
+.bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 35% 45% at 82% 28%, rgba(255,190,0,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 25% 35% at 18% 82%, rgba(160,60,240,0.07) 0%, transparent 50%);
+}
+
+/* ── EY TOP BAR ── */
+.ey-bar{
+  position:absolute;top:0;left:0;right:0;height:50px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;
+  background:rgba(0,0,0,0.35);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  z-index:10;
+}
+.ey-logo{font-size:20px;font-weight:900;color:#FFE600;letter-spacing:-1px;font-family:'Inter',sans-serif;}
+.ey-center{font-size:11px;font-weight:600;color:rgba(255,255,255,0.45);letter-spacing:0.06em;}
+.ey-right{font-size:10px;color:rgba(255,255,255,0.28);letter-spacing:0.05em;}
+
+/* ── FOOTER ── */
+.ey-foot{
+  position:absolute;bottom:0;left:0;right:0;height:34px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;
+  border-top:1px solid rgba(255,255,255,0.05);
+  background:rgba(0,0,0,0.25);
+}
+.fl{font-size:10px;color:rgba(255,255,255,0.22);}
+.fr{font-size:10px;font-weight:700;color:rgba(255,220,0,0.55);letter-spacing:0.1em;}
+
+/* ── WHITE CARD ── */
+.card{
+  background:#ffffff;
+  border-radius:18px;
+  box-shadow:0 20px 70px rgba(0,0,0,0.55),0 0 0 1px rgba(255,255,255,0.08);
+  position:absolute;
+  left:36px;right:36px;top:62px;bottom:42px;
+}
+.pad{padding:32px 40px;height:100%;display:flex;flex-direction:column;}
+
+/* ── TYPE SCALE (bigger, Inter) ── */
+.t-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:#9CA3AF;margin-bottom:10px;}
+.t-h1{font-size:38px;font-weight:800;color:#0f172a;line-height:1.1;letter-spacing:-0.02em;}
+.t-h2{font-size:28px;font-weight:800;color:#0f172a;line-height:1.15;letter-spacing:-0.01em;}
+.t-h3{font-size:20px;font-weight:700;color:#0f172a;line-height:1.2;}
+.t-h4{font-size:16px;font-weight:700;color:#1e293b;}
+.t-body{font-size:15px;font-weight:400;color:#374151;line-height:1.65;}
+.t-small{font-size:13px;color:#6B7280;line-height:1.55;}
+.t-xs{font-size:11px;color:#9CA3AF;line-height:1.5;}
+.t-stat{font-size:52px;font-weight:800;color:#0f172a;line-height:1;letter-spacing:-0.03em;}
+.t-stat-lbl{font-size:13px;font-weight:500;color:#6B7280;margin-top:5px;line-height:1.4;}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:5px 13px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}
+.tg-y{background:#FEF9C3;color:#713F12;border:1px solid #FDE68A;}
+.tg-g{background:#DCFCE7;color:#14532D;border:1px solid #86EFAC;}
+.tg-r{background:#FEE2E2;color:#7F1D1D;border:1px solid #FCA5A5;}
+.tg-b{background:#DBEAFE;color:#1E3A8A;border:1px solid #93C5FD;}
+.tg-p{background:#EDE9FE;color:#3B0764;border:1px solid #C4B5FD;}
+.tg-dark{background:#0f172a;color:#FFE600;border:1px solid #0f172a;}
+
+/* ── STAT BOX ── */
+.sbox{background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:22px 20px;text-align:center;position:relative;overflow:hidden;}
+.sbox::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;}
+.sbox.sr::after{background:#EF4444;}
+.sbox.sy::after{background:#FFE600;}
+.sbox.sg::after{background:#10B981;}
+.sbox.sb::after{background:#3B82F6;}
+
+/* ── DIVIDER ── */
+.div-y{height:3px;width:56px;background:#FFE600;border-radius:2px;margin:12px 0 18px;}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:#0f172a;color:#fff;padding:11px 16px;font-size:12px;font-weight:700;text-align:left;letter-spacing:0.04em;}
+.tbl th:first-child{border-radius:6px 0 0 0;}
+.tbl th:last-child{border-radius:0 6px 0 0;}
+.tbl td{padding:11px 16px;border-bottom:1px solid #F1F5F9;font-size:13px;color:#374151;vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:#FAFAFA;}
+.tg{font-weight:700;color:#059669;}
+.tr{font-weight:700;color:#DC2626;}
+
+/* ── FLOW BOX ── */
+.fbox{border:1.5px solid #E5E7EB;border-radius:10px;padding:16px 14px;background:#fff;text-align:center;flex:1;}
+.fbox-a{background:#FFFBEB;border-color:#FDE68A;}
+.fbox-num{width:30px;height:30px;border-radius:50%;background:#0f172a;color:#FFE600;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+.fbox-ico{font-size:22px;margin-bottom:6px;}
+.fbox-ttl{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:3px;}
+.fbox-sub{font-size:11px;color:#9CA3AF;}
+.arr{font-size:22px;color:#D1D5DB;flex-shrink:0;display:flex;align-items:center;}
+
+/* ── STATUS PILLS ── */
+.spill{padding:7px 16px;border-radius:6px;font-size:12px;font-weight:700;text-align:center;}
+
+/* ── PROGRESS BAR ── */
+.pb{margin-bottom:14px;}
+.pb-top{display:flex;justify-content:space-between;margin-bottom:5px;}
+.pb-name{font-size:14px;font-weight:500;color:#374151;}
+.pb-val{font-size:14px;font-weight:800;color:#0f172a;}
+.pb-track{height:10px;background:#F1F5F9;border-radius:5px;overflow:hidden;}
+.pb-fill{height:100%;border-radius:5px;}
+
+/* ── INNO CARD ── */
+.icard{border:1.5px solid #E5E7EB;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+.icard-h{padding:14px 18px;display:flex;align-items:center;gap:12px;}
+.icard-num{width:32px;height:32px;border-radius:50%;background:#FFE600;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#0f172a;flex-shrink:0;}
+.icard-t{font-size:15px;font-weight:700;color:#0f172a;}
+.icard-b{padding:14px 18px;background:#FAFAFA;border-top:1px solid #F1F5F9;flex:1;}
+
+/* ── ROLE CARD ── */
+.rcard{border:1.5px solid #E5E7EB;border-radius:12px;overflow:hidden;}
+.rcard-h{padding:18px 18px 14px;}
+.rcard-b{padding:12px 18px;}
+.ri{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F8FAFC;font-size:13px;color:#374151;}
+.ri::before{content:'→';color:#FFE600;font-weight:700;flex-shrink:0;font-size:12px;margin-top:1px;}
+.ri:last-child{border-bottom:none;}
+
+/* ── TIMELINE ── */
+.tl-row{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid #F1F5F9;align-items:flex-start;}
+.tl-row:last-child{border-bottom:none;}
+.tl-badge{min-width:90px;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;text-align:center;flex-shrink:0;}
+.tl-t{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:3px;}
+.tl-d{font-size:12px;color:#6B7280;line-height:1.5;}
+.tl-s{font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0;}
+
+/* ── SCALE BOX ── */
+.scbox{border-radius:12px;padding:18px;text-align:center;}
+
+/* ── SPEAKER NOTES PANEL ── */
+#notes-panel{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(5,5,15,0.97);
+  border-top:2px solid #FFE600;
+  padding:14px 32px 16px;
+  z-index:9998;
+  display:none;
+  max-height:200px;
+  overflow-y:auto;
+}
+#notes-panel.show{display:block;}
+.notes-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.notes-label{font-size:10px;font-weight:700;color:#FFE600;letter-spacing:0.12em;text-transform:uppercase;}
+.notes-timer{font-size:12px;font-weight:700;color:rgba(255,220,0,0.7);}
+.notes-text{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.7;max-width:1200px;}
+.notes-text strong{color:#FFE600;}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;
+  background:rgba(8,8,20,0.92);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:40px;
+  padding:8px 18px;z-index:9999;
+}
+.nav button{width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,0.1);color:white;font-size:14px;transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;}
+.nav button:hover{background:#FFE600;color:#111;}
+.ndot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.2s;}
+.ndot.on{background:#FFE600;width:20px;border-radius:3px;}
+.nctr{font-size:11px;color:rgba(255,255,255,0.45);min-width:48px;text-align:center;font-family:'Inter',sans-serif;}
+.nbtn-notes{padding:0 12px;height:34px;border-radius:17px;border:1px solid rgba(255,220,0,0.3);cursor:pointer;
+  background:transparent;color:rgba(255,220,0,0.7);font-size:11px;font-weight:700;letter-spacing:0.06em;
+  font-family:'Inter',sans-serif;transition:all 0.2s;}
+.nbtn-notes:hover,.nbtn-notes.on{background:#FFE600;color:#111;border-color:#FFE600;}
+
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ══════════════════════════════════════
+  SLIDE 1 — COVER  (~60 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s1" data-time="60" data-notes="Welcome everyone. We're the CompAI team from PAS Technology — HumanXTax. We built CompAI to solve a problem that costs EY one million dollars every year. This slide tells you what that problem is and exactly what we've built to fix it. The live prototype you'll see later — is already running.">
+  <div class="bg"></div>
+  <div class="ey-bar">
+    <div class="ey-logo">EY</div>
+    <div class="ey-center">CompAI — HumanXTax · EY Olympiad 2026 Finals</div>
+    <div class="ey-right">Shape the future with confidence</div>
+  </div>
+
+  <!-- Left: title -->
+  <div style="position:absolute;left:36px;top:62px;bottom:42px;width:620px;display:flex;flex-direction:column;justify-content:space-between;padding:44px 48px;">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,230,0,0.12);border:1px solid rgba(255,230,0,0.3);border-radius:8px;padding:7px 14px;margin-bottom:22px;">
+        <span style="font-size:12px;font-weight:700;color:#FFE600;letter-spacing:0.08em;">🏆 FINALS — EY OLYMPIAD 2026</span>
+      </div>
+      <div style="font-size:100px;font-weight:900;color:#fff;line-height:0.9;letter-spacing:-0.04em;">Comp<span style="color:#FFE600;">AI</span></div>
+      <div style="height:4px;width:72px;background:#FFE600;border-radius:2px;margin:20px 0 22px;"></div>
+      <div style="font-size:18px;color:rgba(255,255,255,0.55);line-height:1.6;font-weight:400;">Intelligent Compensation Processing<br>&amp; Reporting Automation</div>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.28);line-height:2.0;">
+      PAS Technology · Cross-SSL: Tax · Finance · HR · Technology<br>
+      CompAI – HumanXTax · 23 March 2026
+    </div>
+  </div>
+
+  <!-- Right: card -->
+  <div style="position:absolute;right:36px;top:62px;bottom:42px;width:860px;background:#fff;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,0.55);padding:36px 40px;display:flex;flex-direction:column;gap:22px;">
+    <div class="t-eyebrow">The problem we solve</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="sbox sr"><div class="t-stat" style="color:#DC2626;">20,000</div><div class="t-stat-lbl">person-hours lost annually<br>to manual processing</div></div>
+      <div class="sbox sr"><div class="t-stat" style="color:#DC2626;">~$1M</div><div class="t-stat-lbl">annual cost burden<br>on PAS teams</div></div>
+      <div class="sbox sy"><div class="t-stat">5+ days</div><div class="t-stat-lbl">average batch processing<br>cycle time</div></div>
+      <div class="sbox sy"><div class="t-stat">0%</div><div class="t-stat-lbl">audit trail on current<br>manual decisions</div></div>
+    </div>
+    <div style="background:#FFFBEB;border:2px solid #FFE600;border-radius:12px;padding:20px 22px;">
+      <div style="font-size:12px;font-weight:700;color:#713F12;margin-bottom:12px;letter-spacing:0.08em;text-transform:uppercase;">What CompAI delivers</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:flex;gap:9px;font-size:14px;color:#374151;align-items:flex-start;"><span style="color:#059669;font-weight:800;flex-shrink:0;font-size:16px;">✓</span>75% reduction in manual hours</div>
+        <div style="display:flex;gap:9px;font-size:14px;color:#374151;align-items:flex-start;"><span style="color:#059669;font-weight:800;flex-shrink:0;font-size:16px;">✓</span>99.5% data accuracy rate</div>
+        <div style="display:flex;gap:9px;font-size:14px;color:#374151;align-items:flex-start;"><span style="color:#059669;font-weight:800;flex-shrink:0;font-size:16px;">✓</span>&lt;24 hr end-to-end cycle</div>
+        <div style="display:flex;gap:9px;font-size:14px;color:#374151;align-items:flex-start;"><span style="color:#059669;font-weight:800;flex-shrink:0;font-size:16px;">✓</span>$750K annual savings</div>
+        <div style="display:flex;gap:9px;font-size:14px;color:#374151;align-items:flex-start;"><span style="color:#059669;font-weight:800;flex-shrink:0;font-size:16px;">✓</span>100% audit trail compliance</div>
+        <div style="display:flex;gap:9px;font-size:14px;color:#374151;align-items:flex-start;"><span style="color:#059669;font-weight:800;flex-shrink:0;font-size:16px;">✓</span>433% ROI in Year 1</div>
+      </div>
+    </div>
+    <div style="background:#F8FAFC;border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;border:1.5px solid #E5E7EB;">
+      <span style="font-size:22px;">🔗</span>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px;">Live Working Prototype</div>
+        <div style="font-size:14px;font-weight:700;color:#1D4ED8;">https://rorosuperman.github.io/CompAI-Prototype/#</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 2 — THE PROBLEM  (~75 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s2" data-time="75" data-notes="Let me show you what this problem actually looks like. Every month, files land in analysts' inboxes in completely different formats. Someone has to manually reformat them. Missing data gets chased over email — no tracking, no SLA. Reports are compiled from scratch. And the worst part — when a client sends a correction on day 4, the entire process restarts. This isn't just slow. It cannot scale.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">2 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:32px;">
+        <div>
+          <div class="t-eyebrow">The Problem</div>
+          <div class="t-h1">A $1M problem that repeats every month</div>
+          <div class="div-y"></div>
+          <div class="t-body" style="max-width:700px;">EY's PAS team manually processes compensation data for global clients every cycle — files arrive in incompatible formats, missing data is chased over email, and reports are built from scratch. No standard process. No audit trail. No scale.</div>
+        </div>
+        <div class="tag tg-r" style="white-space:nowrap;">🎯 Innovation for Impact</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div class="sbox sr"><div class="t-stat" style="color:#DC2626;">20,000</div><div class="t-stat-lbl">HOURS LOST PER YEAR<br>to manual data processing</div></div>
+        <div class="sbox sr"><div class="t-stat" style="color:#DC2626;">~$1M</div><div class="t-stat-lbl">ANNUAL COST BURDEN<br>across all PAS engagements</div></div>
+        <div class="sbox sy"><div class="t-stat">5+ Days</div><div class="t-stat-lbl">AVG. PROCESSING CYCLE<br>from file receipt to payroll-ready</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+        <div style="border:1.5px solid #FCA5A5;border-radius:12px;padding:22px;background:#FFF8F8;">
+          <div style="font-size:15px;font-weight:700;color:#991B1B;margin-bottom:14px;">⚠️ Current Pain Points</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:11px;font-size:14px;color:#374151;line-height:1.45;"><span style="color:#DC2626;font-weight:800;flex-shrink:0;">✗</span><span><strong>No standard format</strong> — files arrive as Excel, CSV, PDF with no consistent structure</span></div>
+            <div style="display:flex;gap:11px;font-size:14px;color:#374151;line-height:1.45;"><span style="color:#DC2626;font-weight:800;flex-shrink:0;">✗</span><span><strong>Email-based exceptions</strong> — missing data triggers untracked chains with zero SLA</span></div>
+            <div style="display:flex;gap:11px;font-size:14px;color:#374151;line-height:1.45;"><span style="color:#DC2626;font-weight:800;flex-shrink:0;">✗</span><span><strong>Full rework on changes</strong> — any late correction restarts the entire process</span></div>
+            <div style="display:flex;gap:11px;font-size:14px;color:#374151;line-height:1.45;"><span style="color:#DC2626;font-weight:800;flex-shrink:0;">✗</span><span><strong>Zero audit trail</strong> — decisions buried in email archives, no governance record</span></div>
+          </div>
+        </div>
+        <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:22px;background:#FAFAFA;">
+          <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:14px;">If nothing changes...</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;">
+              <span style="font-size:20px;flex-shrink:0;">📈</span>
+              <div><div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:3px;">Costs scale with volume</div><div style="font-size:13px;color:#6B7280;">Every new client adds hours. No economies of scale.</div></div>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;">
+              <span style="font-size:20px;flex-shrink:0;">🚪</span>
+              <div><div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:3px;">Knowledge walks out the door</div><div style="font-size:13px;color:#6B7280;">Expertise lives in individual heads. Attrition resets delivery quality.</div></div>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;">
+              <span style="font-size:20px;flex-shrink:0;">🔁</span>
+              <div><div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:3px;">Rework compounds</div><div style="font-size:13px;color:#6B7280;">2–3 full restarts per batch. Every correction costs hours.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 3 — THE SOLUTION  (~75 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s3" data-time="75" data-notes="CompAI is a browser-based AI platform that replaces the entire manual workflow — from the moment a file is uploaded to the moment reports hit HR and Tax. Five steps. Five screens. Any file format. No manual reformatting. And critically — three reports are auto-generated on approval. This is not a chatbot. This is a full processing engine with a workflow state machine and complete audit trail built in.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">3 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div class="t-eyebrow">The Solution</div>
+          <div class="t-h1">CompAI — End-to-End Intelligent Automation</div>
+          <div class="div-y"></div>
+          <div class="t-body" style="max-width:750px;">A browser-based AI agent that ingests any compensation file format, normalises and validates data using LLM-powered semantic understanding, routes missing information through a structured Q&amp;A engine, and auto-generates three reports on approval.</div>
+        </div>
+        <div class="tag tg-dark" style="white-space:nowrap;">🚀 Clarity of Concept</div>
+      </div>
+
+      <!-- Flow -->
+      <div style="background:#F8FAFC;border-radius:12px;padding:20px 24px;border:1.5px solid #E5E7EB;">
+        <div class="t-eyebrow" style="margin-bottom:14px;">5-Step Workflow</div>
+        <div style="display:flex;align-items:stretch;gap:8px;">
+          <div class="fbox" style="background:#EFF6FF;border-color:#BFDBFE;">
+            <div class="fbox-num">1</div><div class="fbox-ico">📤</div>
+            <div class="fbox-ttl">File Upload</div><div class="fbox-sub">Excel · CSV · PDF<br>Any format</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="fbox" style="background:#F5F3FF;border-color:#DDD6FE;">
+            <div class="fbox-num">2</div><div class="fbox-ico">🤖</div>
+            <div class="fbox-ttl">AI Extraction</div><div class="fbox-sub">LLM semantic<br>field mapping</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="fbox" style="background:#F0FDF4;border-color:#86EFAC;">
+            <div class="fbox-num">3</div><div class="fbox-ico">✅</div>
+            <div class="fbox-ttl">Validation</div><div class="fbox-sub">Rules + anomaly<br>detection</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="fbox fbox-a">
+            <div class="fbox-num">4</div><div class="fbox-ico">❓</div>
+            <div class="fbox-ttl">Smart Q&amp;A</div><div class="fbox-sub">Auto-generated<br>clarifications</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="fbox" style="background:#FFF7ED;border-color:#FED7AA;">
+            <div class="fbox-num">5</div><div class="fbox-ico">👁</div>
+            <div class="fbox-ttl">Review &amp; Approve</div><div class="fbox-sub">AI + Analyst<br>sign-off</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;align-items:center;">
+          <div class="spill" style="background:#F1F5F9;color:#64748B;flex:1;">Data Received</div>
+          <div style="color:#D1D5DB;font-size:13px;font-weight:700;">→</div>
+          <div class="spill" style="background:#DBEAFE;color:#1E40AF;flex:1;">In Review</div>
+          <div style="color:#D1D5DB;font-size:13px;font-weight:700;">→</div>
+          <div class="spill" style="background:#FEF3C7;color:#92400E;flex:1;">Missing Info</div>
+          <div style="color:#D1D5DB;font-size:13px;font-weight:700;">→</div>
+          <div class="spill" style="background:#DCFCE7;color:#14532D;flex:1;">Ready for Payroll</div>
+          <div style="color:#D1D5DB;font-size:13px;font-weight:700;">→</div>
+          <div class="spill" style="background:#0f172a;color:#FFE600;flex:1;">Finalized</div>
+        </div>
+      </div>
+
+      <!-- 3 reports -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;">
+        <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:24px;">📋</div>
+          <div class="t-h4">Control Report</div>
+          <div class="t-small">Validation summary with exception flags, data quality score, and full audit trail.</div>
+          <div class="tag tg-b" style="align-self:flex-start;">For: Approver</div>
+        </div>
+        <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:24px;">💰</div>
+          <div class="t-h4">Payroll Instruction</div>
+          <div class="t-small">Formatted payroll-ready data for HR bank file. Exported as Excel + PDF instantly on approval.</div>
+          <div class="tag tg-g" style="align-self:flex-start;">For: HR Teams</div>
+        </div>
+        <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:24px;">📅</div>
+          <div class="t-h4">Year-End Comp Report</div>
+          <div class="t-small">Annual summary for tax and compliance. Country-scoped, audit-ready, auto-distributed to Tax SSL.</div>
+          <div class="tag tg-p" style="align-self:flex-start;">For: Tax SSL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 4 — WHY INNOVATIVE  (~75 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s4" data-time="75" data-notes="Here's the key question judges will have — isn't this just RPA? No. Traditional RPA breaks the moment a column is renamed. Salary becomes Gehalt, and the whole macro fails. CompAI uses LLM-powered semantic understanding — it reads context, not just labels. You'll see this live in the demo — it processed a German-language file and correctly mapped Brutto Gehalt, Mitarbeiter Nr, and Währung with zero configuration. The second differentiator is the audit trail. Every AI decision is logged with a confidence score, transformation log, and override history. That's what makes this defensible in a client context.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">4 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:18px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div class="t-eyebrow">Innovation &amp; Differentiators</div>
+          <div class="t-h1">This is not RPA. This is intelligent transformation.</div>
+        </div>
+        <div class="tag tg-y" style="white-space:nowrap;">💡 Innovation for Impact</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+        <div class="icard">
+          <div class="icard-h" style="background:#FFFBEB;">
+            <div class="icard-num">1</div>
+            <div class="icard-t">🤖 AI Agents vs. Rule-Based RPA</div>
+          </div>
+          <div class="icard-b">
+            <table class="tbl" style="font-size:12px;">
+              <tr><th style="font-size:11px;">Capability</th><th style="font-size:11px;">Traditional RPA</th><th style="font-size:11px;background:#FFE600;color:#0f172a;">CompAI</th></tr>
+              <tr><td>Column name changes</td><td class="tr">✗ Breaks</td><td style="color:#059669;font-weight:700;">✓ Adapts semantically</td></tr>
+              <tr><td>New file format</td><td class="tr">✗ Needs recoding</td><td style="color:#059669;font-weight:700;">✓ Learns on the fly</td></tr>
+              <tr><td>Multi-language headers</td><td class="tr">✗ One language</td><td style="color:#059669;font-weight:700;">✓ Any language</td></tr>
+              <tr><td>Exception handling</td><td class="tr">✗ Hard-coded rules</td><td style="color:#059669;font-weight:700;">✓ Contextual reasoning</td></tr>
+              <tr><td>Missing info</td><td class="tr">✗ Manual email</td><td style="color:#059669;font-weight:700;">✓ Auto-generated Q&amp;A</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="icard">
+          <div class="icard-h" style="background:#F0FDF4;">
+            <div class="icard-num" style="background:#DCFCE7;color:#14532D;">2</div>
+            <div class="icard-t">🔍 Full Audit Trail &amp; Explainability</div>
+          </div>
+          <div class="icard-b" style="display:flex;flex-direction:column;gap:9px;">
+            <div class="t-small" style="margin-bottom:2px;font-size:14px;color:#374151;">Every AI decision logged with:</div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;line-height:1.4;"><span style="color:#059669;font-weight:700;">●</span><span><strong>Source reference</strong> — file, sheet, row, cell origin</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;line-height:1.4;"><span style="color:#059669;font-weight:700;">●</span><span><strong>Confidence score</strong> — certainty per extracted value</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;line-height:1.4;"><span style="color:#059669;font-weight:700;">●</span><span><strong>Transformation log</strong> — what normalisation was applied</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;line-height:1.4;"><span style="color:#059669;font-weight:700;">●</span><span><strong>Exception rationale</strong> — plain-language explanation per flag</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;line-height:1.4;"><span style="color:#059669;font-weight:700;">●</span><span><strong>Override history</strong> — who changed what, when, before/after</span></div>
+            <div style="background:#F0FDF4;border-radius:8px;padding:10px 12px;margin-top:4px;font-size:13px;color:#14532D;font-weight:500;">Satisfies regulatory audit requirements. Full transparency for client discussions.</div>
+          </div>
+        </div>
+
+        <div class="icard">
+          <div class="icard-h" style="background:#EFF6FF;">
+            <div class="icard-num" style="background:#DBEAFE;color:#1E3A8A;">3</div>
+            <div class="icard-t">🌏 Multi-Country Adaptability</div>
+          </div>
+          <div class="icard-b" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#1D4ED8;font-weight:700;">●</span><span><strong>Column variations</strong> — "Salary," "Gehalt," "薪资" all map correctly</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#1D4ED8;font-weight:700;">●</span><span><strong>Currency conversion</strong> — real-time FX rates (ECB / Bloomberg)</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#1D4ED8;font-weight:700;">●</span><span><strong>Date formats</strong> — MM/DD vs DD.MM.YYYY auto-detected per country</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#1D4ED8;font-weight:700;">●</span><span><strong>Country-specific types</strong> — food coupons (France), 13th month (Netherlands)</span></div>
+          </div>
+        </div>
+
+        <div class="icard">
+          <div class="icard-h" style="background:#FDF4FF;">
+            <div class="icard-num" style="background:#EDE9FE;color:#3B0764;">4</div>
+            <div class="icard-t">🧠 Self-Learning Potential</div>
+          </div>
+          <div class="icard-b" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#7C3AED;font-weight:700;">●</span><span><strong>Exception patterns</strong> — recurring exceptions trigger auto rule proposals</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#7C3AED;font-weight:700;">●</span><span><strong>Override learning</strong> — model adjusts when reviewers consistently override</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#7C3AED;font-weight:700;">●</span><span><strong>Client profiles</strong> — each client's data patterns profiled for accuracy</span></div>
+            <div style="display:flex;gap:9px;font-size:14px;color:#374151;"><span style="color:#7C3AED;font-weight:700;">●</span><span><strong>Seasonal baselines</strong> — learns Q4 bonuses are not anomalies</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 5 — KPIs  (~60 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s5" data-time="60" data-notes="Let's talk about quality and proof. We validated CompAI against 3 real historical PAS batches. 75% fewer manual hours. Cycle time down 85%. Exception rate dropped from 12% to under 3%. And audit trail completeness went from partial — to 100%, system-generated, every field. These aren't estimates. These came from running CompAI side-by-side with the manual process and measuring field-by-field match rates.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">5 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:18px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div class="t-eyebrow">KPIs &amp; Success Metrics</div>
+          <div class="t-h1">Before vs. After — The numbers don't lie</div>
+        </div>
+        <div class="tag tg-g" style="white-space:nowrap;">📐 Quality</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <div class="sbox sg"><div class="t-stat" style="color:#059669;">75%</div><div class="t-stat-lbl">Reduction in annual<br>processing hours</div></div>
+        <div class="sbox sg"><div class="t-stat" style="color:#059669;">85%</div><div class="t-stat-lbl">Faster end-to-end<br>cycle time</div></div>
+        <div class="sbox sy"><div class="t-stat">99.5%</div><div class="t-stat-lbl">Data accuracy rate<br>at first pass</div></div>
+        <div class="sbox sg"><div class="t-stat" style="color:#059669;">$750K</div><div class="t-stat-lbl">Annual savings<br>in Year 1</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;flex:1;">
+        <div style="border-radius:10px;overflow:hidden;border:1.5px solid #E5E7EB;">
+          <table class="tbl">
+            <tr><th>Metric</th><th>Before</th><th>After CompAI</th><th>Improvement</th></tr>
+            <tr><td>Annual Processing Hours</td><td>20,000 hrs</td><td>5,000 hrs</td><td class="tg">▼ 75% reduction</td></tr>
+            <tr><td>Avg. Cycle Time</td><td>5–7 days</td><td>0.5–1 day</td><td class="tg">▼ 85% faster</td></tr>
+            <tr><td>Data Accuracy Rate</td><td>92–95%</td><td>99.5%</td><td class="tg">▲ +5–7.5 pts</td></tr>
+            <tr><td>Exception Rate</td><td>8–12% of records</td><td>1.5–3%</td><td class="tg">▼ 75% fewer</td></tr>
+            <tr><td>Missing Info Resolution</td><td>24–48 hrs</td><td>2–6 hrs</td><td class="tg">▼ 88% faster</td></tr>
+            <tr><td>Annual Cost</td><td>~$1,000,000</td><td>~$250,000</td><td class="tg">▼ $750K saved</td></tr>
+            <tr><td>Audit Trail</td><td>Partial (email)</td><td>100% system-generated</td><td style="color:#059669;font-weight:700;">Full compliance</td></tr>
+          </table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <div class="t-eyebrow" style="margin-bottom:12px;">Processing Efficiency</div>
+            <div class="pb"><div class="pb-top"><span class="pb-name">Manual Hours Reduction</span><span class="pb-val" style="color:#059669;">75%</span></div><div class="pb-track"><div class="pb-fill" style="width:75%;background:#10B981;"></div></div></div>
+            <div class="pb"><div class="pb-top"><span class="pb-name">Cycle Time Improvement</span><span class="pb-val" style="color:#059669;">85%</span></div><div class="pb-track"><div class="pb-fill" style="width:85%;background:#10B981;"></div></div></div>
+            <div class="pb"><div class="pb-top"><span class="pb-name">Rework Elimination</span><span class="pb-val" style="color:#059669;">94%</span></div><div class="pb-track"><div class="pb-fill" style="width:94%;background:#10B981;"></div></div></div>
+          </div>
+          <div style="height:1px;background:#F1F5F9;"></div>
+          <div>
+            <div class="t-eyebrow" style="margin-bottom:12px;">Data Quality</div>
+            <div class="pb"><div class="pb-top"><span class="pb-name">Accuracy Rate</span><span class="pb-val">99.5%</span></div><div class="pb-track"><div class="pb-fill" style="width:99.5%;background:#FFE600;"></div></div></div>
+            <div class="pb"><div class="pb-top"><span class="pb-name">Exception Reduction</span><span class="pb-val">75%</span></div><div class="pb-track"><div class="pb-fill" style="width:75%;background:#FFE600;"></div></div></div>
+            <div class="pb"><div class="pb-top"><span class="pb-name">Audit Completeness</span><span class="pb-val">100%</span></div><div class="pb-track"><div class="pb-fill" style="width:100%;background:#FFE600;"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 6 — CROSS-SSL  (~60 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s6" data-time="60" data-notes="Cross-SSL teaming is a judging criterion and we want to be explicit about it. This solution was built because compensation processing touches four service lines simultaneously. PAS owns the process and provided all domain expertise and real batch data for testing. Technology built the architecture and the prototype. Tax defined the Year-End Report requirements. Finance owns cost centre validation and budget approval. Three countries. One shared backlog. This is not a PAS project with Technology helping — it's genuinely cross-functional.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">6 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div class="t-eyebrow">Cross-SSL Teaming</div>
+          <div class="t-h1">One problem. Four SSLs. One unified solution.</div>
+          <div class="div-y"></div>
+          <div class="t-body">Compensation processing touches every service line. CompAI was built by all of them — together.</div>
+        </div>
+        <div class="tag tg-p" style="white-space:nowrap;">🤝 Cross-SSL Teaming</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1;">
+        <div style="border:1.5px solid #BFDBFE;border-radius:14px;overflow:hidden;">
+          <div style="background:#1E3A8A;padding:20px;"><div style="font-size:28px;margin-bottom:8px;">🧑‍💼</div><div class="t-h3" style="color:#fff;">PAS</div><div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px;">Process Owner</div></div>
+          <div style="padding:16px;background:#fff;">
+            <div class="t-eyebrow" style="margin-bottom:10px;">Contribution</div>
+            <div class="rcard-b" style="padding:0;">
+              <div class="ri">Domain expertise &amp; process requirements</div>
+              <div class="ri">Real batch data for parallel-run validation</div>
+              <div class="ri">User acceptance testing lead</div>
+              <div class="ri">Change management &amp; adoption</div>
+            </div>
+          </div>
+        </div>
+        <div style="border:1.5px solid #C4B5FD;border-radius:14px;overflow:hidden;">
+          <div style="background:#4C1D95;padding:20px;"><div style="font-size:28px;margin-bottom:8px;">💻</div><div class="t-h3" style="color:#fff;">Technology</div><div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px;">Build &amp; Infrastructure</div></div>
+          <div style="padding:16px;background:#fff;">
+            <div class="t-eyebrow" style="margin-bottom:10px;">Contribution</div>
+            <div class="rcard-b" style="padding:0;">
+              <div class="ri">Multi-agent AI architecture build</div>
+              <div class="ri">Azure infrastructure &amp; SSO integration</div>
+              <div class="ri">Working prototype delivery (12 weeks)</div>
+              <div class="ri">SL Technology Officer endorsement</div>
+            </div>
+          </div>
+        </div>
+        <div style="border:1.5px solid #86EFAC;border-radius:14px;overflow:hidden;">
+          <div style="background:#14532D;padding:20px;"><div style="font-size:28px;margin-bottom:8px;">🧾</div><div class="t-h3" style="color:#fff;">Tax SSL</div><div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px;">Output Consumer</div></div>
+          <div style="padding:16px;background:#fff;">
+            <div class="t-eyebrow" style="margin-bottom:10px;">Contribution</div>
+            <div class="rcard-b" style="padding:0;">
+              <div class="ri">Year-End Report format requirements</div>
+              <div class="ri">Country-specific comp rule library</div>
+              <div class="ri">Tax compliance validation criteria</div>
+              <div class="ri">Report distribution sign-off</div>
+            </div>
+          </div>
+        </div>
+        <div style="border:1.5px solid #FDE68A;border-radius:14px;overflow:hidden;">
+          <div style="background:#78350F;padding:20px;"><div style="font-size:28px;margin-bottom:8px;">💰</div><div class="t-h3" style="color:#fff;">Finance</div><div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px;">Data Validation</div></div>
+          <div style="padding:16px;background:#fff;">
+            <div class="t-eyebrow" style="margin-bottom:10px;">Contribution</div>
+            <div class="rcard-b" style="padding:0;">
+              <div class="ri">Cost centre validation data inputs</div>
+              <div class="ri">FX rate source configuration</div>
+              <div class="ri">Budget approval process</div>
+              <div class="ri">ROI sign-off &amp; financial validation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:10px;padding:14px 22px;display:flex;align-items:center;gap:28px;">
+        <div class="t-eyebrow" style="margin:0;flex-shrink:0;">Team Geography:</div>
+        <div style="display:flex;gap:20px;">
+          <div style="display:flex;gap:8px;font-size:14px;color:#374151;align-items:center;"><span>🇮🇳</span><span>India — GDS Build Team</span></div>
+          <div style="display:flex;gap:8px;font-size:14px;color:#374151;align-items:center;"><span>🇸🇬</span><span>Singapore — PAS Onshore Lead</span></div>
+          <div style="display:flex;gap:8px;font-size:14px;color:#374151;align-items:center;"><span>🇬🇧</span><span>UK — Tax SSL</span></div>
+        </div>
+        <div style="margin-left:auto;background:#FFFBEB;border:1.5px solid #FFE600;border-radius:8px;padding:8px 16px;">
+          <span style="font-size:13px;font-weight:700;color:#713F12;">Onshore × GDS collaboration model</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 7 — SPEED & SCALABILITY  (~60 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s7" data-time="60" data-notes="Speed to market — we went from concept to working prototype in 12 weeks. That's not estimated. You can click it right now. v2 is scoped and ready to begin — 20 clients, 5 countries, by Month 9. And here's the scalability story that sets CompAI apart from a standard tool: every batch it processes makes it smarter. Exception patterns, client-specific column mappings, seasonal anomalies — all learned automatically. The system compounds in value. That's not just scalability, that's a flywheel.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">7 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:32px;">
+        <div>
+          <div class="t-eyebrow">Scalability &amp; Speed to Market</div>
+          <div class="t-h1">12 weeks to POC. Built to scale globally.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <div class="tag tg-b" style="white-space:nowrap;">⚡ Speed to Market</div>
+          <div class="tag tg-g" style="white-space:nowrap;">📈 Scalability</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;">
+        <div>
+          <div class="t-eyebrow" style="margin-bottom:14px;">Speed to Market</div>
+          <div class="tl-row">
+            <div class="tl-badge" style="background:#0f172a;color:#FFE600;">Wks 1–4</div>
+            <div><div class="tl-t">Foundation</div><div class="tl-d">Azure setup · Claude API integration · Core extraction engine · Requirements sign-off</div></div>
+            <div class="tl-s" style="color:#059669;">✅ Done</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-badge" style="background:#1E3A8A;color:#fff;">Wks 5–8</div>
+            <div><div class="tl-t">Core Build</div><div class="tl-d">5 UI screens · Validation rule library · Missing Info Q&amp;A engine · Role-based access</div></div>
+            <div class="tl-s" style="color:#059669;">✅ Done</div>
+          </div>
+          <div class="tl-row" style="background:#FFFBEB;margin:0 -4px;padding:13px 4px;border-radius:8px;border-bottom:1px solid #FDE68A;">
+            <div class="tl-badge" style="background:#FFE600;color:#0f172a;">Wks 9–12</div>
+            <div><div class="tl-t">POC Live 🚀</div><div class="tl-d">Pilot with 2 clients · Parallel-run validation · UAT sign-off · Go-live</div></div>
+            <div class="tl-s" style="color:#D97706;">NOW</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-badge" style="background:#14532D;color:#fff;">Mo. 4–9</div>
+            <div><div class="tl-t">v2 Expansion</div><div class="tl-d">20 clients · 5 countries · OCR for PDFs · FX conversion · Self-service mapping</div></div>
+            <div class="tl-s">Q3 2026</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-badge" style="background:#4C1D95;color:#fff;">Year 2+</div>
+            <div><div class="tl-t">v3 Enterprise</div><div class="tl-d">SAP / Workday / ADP integration · Self-learning engine · Global scale</div></div>
+            <div class="tl-s">FY27+</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="t-eyebrow">Scalability — The Flywheel Effect</div>
+          <div style="background:#FFFBEB;border:2px solid #FFE600;border-radius:12px;padding:18px 20px;">
+            <div class="t-h4" style="color:#713F12;margin-bottom:8px;">More batches = smarter system</div>
+            <div class="t-body">Every batch CompAI processes teaches it — exception patterns, client column names, seasonal anomalies. The more it runs, the more accurate it gets. Compounding value, not just scale.</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex:1;">
+            <div class="scbox" style="border:1.5px solid #E5E7EB;background:#F8FAFC;">
+              <div class="t-eyebrow" style="font-size:10px;margin-bottom:6px;">v1 · Now</div>
+              <div style="font-size:30px;font-weight:800;color:#0f172a;">3</div>
+              <div class="t-xs" style="margin-top:3px;">pilot clients</div>
+              <div style="height:2px;background:#E5E7EB;margin:10px 0;"></div>
+              <div class="t-small">500 emp/batch<br>India + Singapore</div>
+            </div>
+            <div class="scbox" style="border:2px solid #FFE600;background:#FFFBEB;">
+              <div class="t-eyebrow" style="font-size:10px;color:#713F12;margin-bottom:6px;">v2 · Q3 2026</div>
+              <div style="font-size:30px;font-weight:800;color:#0f172a;">20</div>
+              <div class="t-xs" style="margin-top:3px;">global clients</div>
+              <div style="height:2px;background:#FFE600;margin:10px 0;"></div>
+              <div class="t-small">5,000 emp/batch<br>5 countries</div>
+            </div>
+            <div class="scbox" style="border:1.5px solid #0f172a;background:#0f172a;">
+              <div class="t-eyebrow" style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:6px;">v3 · FY27+</div>
+              <div style="font-size:30px;font-weight:800;color:#FFE600;">∞</div>
+              <div class="t-xs" style="color:rgba(255,255,255,0.4);margin-top:3px;">unlimited</div>
+              <div style="height:2px;background:rgba(255,220,0,0.3);margin:10px 0;"></div>
+              <div class="t-small" style="color:rgba(255,255,255,0.5);">50K+ emp/batch<br>SAP/Workday/ADP</div>
+            </div>
+          </div>
+          <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:10px;padding:14px 18px;">
+            <div class="t-body"><strong>Same architecture, different config.</strong> Any PAS data workflow — benefits benchmarking, mobility, equity reporting — without a rebuild.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 8 — EFFORT REDUCTION  (~45 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s8" data-time="45" data-notes="Here's where the $750K saving comes from — broken down by activity. 7,000 hours on data collection and transformation — 90% automated. 5,000 hours on validation — 80% automated. Report generation, which currently takes 3 to 5 hours per batch — 95% automated. Total: 16,700 hours saved. $835,000 recovered. And the average automation rate across the entire workflow is 83%.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">8 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div class="t-eyebrow">Effort Reduction Breakdown</div>
+          <div class="t-h1">Project Reduction with CompAI</div>
+          <div class="div-y"></div>
+          <div class="t-body">16,700 hours saved. $835K recovered. Broken down by every activity in the compensation processing cycle.</div>
+        </div>
+        <div class="tag tg-g" style="white-space:nowrap;">📊 Value Creation</div>
+      </div>
+
+      <div style="border:1.5px solid #E5E7EB;border-radius:12px;overflow:hidden;">
+        <table class="tbl">
+          <tr><th style="width:30%;">Activity</th><th style="width:17%;text-align:center;">Current Hours</th><th style="width:17%;text-align:center;">Automation Rate</th><th style="width:17%;text-align:center;">Residual Hours</th><th style="width:19%;">Hours Saved</th></tr>
+          <tr><td>Data collection &amp; transformation</td><td style="text-align:center;">7,000</td><td style="text-align:center;">90%</td><td style="text-align:center;">700</td><td><span style="background:#DCFCE7;color:#14532D;font-weight:800;padding:4px 12px;border-radius:6px;font-size:13px;">6,300 hrs</span></td></tr>
+          <tr><td>Validation &amp; reconciliation</td><td style="text-align:center;">5,000</td><td style="text-align:center;">80%</td><td style="text-align:center;">1,000</td><td><span style="background:#DCFCE7;color:#14532D;font-weight:800;padding:4px 12px;border-radius:6px;font-size:13px;">4,000 hrs</span></td></tr>
+          <tr><td>Missing info resolution</td><td style="text-align:center;">4,000</td><td style="text-align:center;">70%</td><td style="text-align:center;">1,200</td><td><span style="background:#DCFCE7;color:#14532D;font-weight:800;padding:4px 12px;border-radius:6px;font-size:13px;">2,800 hrs</span></td></tr>
+          <tr><td>Report generation</td><td style="text-align:center;">2,000</td><td style="text-align:center;">95%</td><td style="text-align:center;">100</td><td><span style="background:#DCFCE7;color:#14532D;font-weight:800;padding:4px 12px;border-radius:6px;font-size:13px;">1,900 hrs</span></td></tr>
+          <tr><td>Rework from late changes</td><td style="text-align:center;">2,000</td><td style="text-align:center;">85%</td><td style="text-align:center;">300</td><td><span style="background:#DCFCE7;color:#14532D;font-weight:800;padding:4px 12px;border-radius:6px;font-size:13px;">1,700 hrs</span></td></tr>
+          <tr style="background:#0f172a;">
+            <td style="color:#fff;font-weight:800;font-size:14px;">TOTAL</td>
+            <td style="text-align:center;color:#fff;font-weight:800;font-size:14px;">20,000</td>
+            <td style="text-align:center;color:#FFE600;font-weight:800;font-size:14px;">~83% avg.</td>
+            <td style="text-align:center;color:#fff;font-weight:800;font-size:14px;">3,300</td>
+            <td><span style="background:#FFE600;color:#0f172a;font-weight:900;padding:6px 14px;border-radius:6px;font-size:15px;">16,700 hrs ($835K)</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:1;align-items:end;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-size:16px;font-weight:800;color:#059669;">6,300</div>
+          <div style="width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:6px 6px 0 0;">
+            <div style="background:#FEE2E2;padding:6px 4px;text-align:center;font-size:11px;color:#991B1B;font-weight:600;">700 left</div>
+            <div style="background:#10B981;height:60px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;">saved</div>
+          </div>
+          <div style="font-size:12px;color:#6B7280;text-align:center;font-weight:500;">Data Collection</div>
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;color:#713F12;">90%</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-size:16px;font-weight:800;color:#059669;">4,000</div>
+          <div style="width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:6px 6px 0 0;">
+            <div style="background:#FEE2E2;padding:6px 4px;text-align:center;font-size:11px;color:#991B1B;font-weight:600;">1,000 left</div>
+            <div style="background:#10B981;height:46px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;">saved</div>
+          </div>
+          <div style="font-size:12px;color:#6B7280;text-align:center;font-weight:500;">Validation</div>
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;color:#713F12;">80%</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-size:16px;font-weight:800;color:#059669;">2,800</div>
+          <div style="width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:6px 6px 0 0;">
+            <div style="background:#FEE2E2;padding:6px 4px;text-align:center;font-size:11px;color:#991B1B;font-weight:600;">1,200 left</div>
+            <div style="background:#10B981;height:32px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;">saved</div>
+          </div>
+          <div style="font-size:12px;color:#6B7280;text-align:center;font-weight:500;">Missing Info</div>
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;color:#713F12;">70%</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-size:16px;font-weight:800;color:#059669;">1,900</div>
+          <div style="width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:6px 6px 0 0;">
+            <div style="background:#FEE2E2;padding:6px 4px;text-align:center;font-size:11px;color:#991B1B;font-weight:600;">100 left</div>
+            <div style="background:#10B981;height:66px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;">saved</div>
+          </div>
+          <div style="font-size:12px;color:#6B7280;text-align:center;font-weight:500;">Reports</div>
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;color:#713F12;">95%</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-size:16px;font-weight:800;color:#059669;">1,700</div>
+          <div style="width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:6px 6px 0 0;">
+            <div style="background:#FEE2E2;padding:6px 4px;text-align:center;font-size:11px;color:#991B1B;font-weight:600;">300 left</div>
+            <div style="background:#10B981;height:52px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;">saved</div>
+          </div>
+          <div style="font-size:12px;color:#6B7280;text-align:center;font-weight:500;">Rework</div>
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;color:#713F12;">85%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 9 — ROI  (~45 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s9" data-time="45" data-notes="The financial case is straightforward. We go from $1 million a year in cost to $250K after deployment. $750K annual saving. The total investment — prototype plus full deployment — is $874K. Payback in 14 months. 433% ROI in Year 1. And this compounds — Year 2 and 3 are all savings. 5-year NPV is approximately $3.8 million. The business case is not just strong — it's hard to argue against.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">9 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="gap:20px;">
+      <div>
+        <div class="t-eyebrow">Return on Investment</div>
+        <div class="t-h1">433% ROI in Year 1. $3.8M over 5 years.</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:#FFF5F5;border:2px solid #FCA5A5;border-radius:14px;padding:28px;text-align:center;">
+          <div class="t-eyebrow" style="color:#7F1D1D;">Current Annual Cost</div>
+          <div style="font-size:64px;font-weight:900;color:#DC2626;line-height:1;margin:10px 0;">$1M<span style="font-size:34px;">/yr</span></div>
+        </div>
+        <div style="background:#F0FDF4;border:2px solid #86EFAC;border-radius:14px;padding:28px;text-align:center;">
+          <div class="t-eyebrow" style="color:#14532D;">Post-Deployment Cost</div>
+          <div style="font-size:64px;font-weight:900;color:#059669;line-height:1;margin:10px 0;">$250K<span style="font-size:34px;">/yr</span></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div style="border:1.5px solid #86EFAC;border-radius:12px;padding:22px;text-align:center;background:#fff;">
+          <div style="font-size:46px;font-weight:900;color:#059669;line-height:1;">$750K</div>
+          <div class="t-eyebrow" style="margin-top:8px;">Annual Savings</div>
+        </div>
+        <div style="border:1.5px solid #93C5FD;border-radius:12px;padding:22px;text-align:center;background:#fff;">
+          <div style="font-size:46px;font-weight:900;color:#1E3A8A;line-height:1;">14 mo.</div>
+          <div class="t-eyebrow" style="margin-top:8px;">Payback Period</div>
+        </div>
+        <div style="border:1.5px solid #FDE68A;border-radius:12px;padding:22px;text-align:center;background:#fff;">
+          <div style="font-size:46px;font-weight:900;color:#78350F;line-height:1;">433%</div>
+          <div class="t-eyebrow" style="margin-top:8px;">Year 1 ROI</div>
+        </div>
+      </div>
+
+      <div style="background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:10px;padding:16px 22px;">
+        <div class="t-eyebrow" style="margin-bottom:8px;">Assumptions</div>
+        <div class="t-body">Annual savings of $750K. Total investment (prototype + full deployment) = $874K. Payback at ~14 months. Year 1 partial savings ~$375K. Year 2 + Year 3 full savings = $1.5M. 3-year net benefit = <strong style="color:#059669;">$1M net gain (433% ROI)</strong>. Ongoing costs (infra, API, support) = $100K/year included in post-deployment cost.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 10 — DEMO BRIDGE  (~20 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s10" data-time="20" data-notes="Now let me hand over to [name] who will walk you through the live prototype. What you're about to see is not a mockup — it's a working product. We'll go through the dashboard, upload a file, show the AI processing a German-language compensation file, walk through one exception resolution, answer a Q&A question, and generate the reports. Four minutes. Real system. Let's go.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">10 / 11</div></div>
+  <div class="card">
+    <div class="pad" style="justify-content:center;align-items:center;gap:28px;">
+      <div style="text-align:center;">
+        <div class="t-eyebrow" style="text-align:center;margin-bottom:16px;">Live Demo</div>
+        <div class="t-h1" style="font-size:48px;text-align:center;">Now — watch it work.</div>
+        <div class="div-y" style="margin:20px auto;"></div>
+        <div class="t-body" style="text-align:center;max-width:680px;margin:0 auto;">Most teams show slides. We're about to show you a product.</div>
+      </div>
+      <div style="background:#FFFBEB;border:2px solid #FFE600;border-radius:16px;padding:26px 36px;width:700px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+          <span style="font-size:28px;">🔗</span>
+          <div>
+            <div class="t-eyebrow" style="margin-bottom:4px;">Live Working Prototype</div>
+            <div style="font-size:16px;font-weight:700;color:#1D4ED8;">https://rorosuperman.github.io/CompAI-Prototype/#</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">📊</span><span class="t-h4">Dashboard</span></div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">📤</span><span class="t-h4">File Upload</span></div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">🔍</span><span class="t-h4">Data Review</span></div>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">❓</span><span class="t-h4">Missing Info Q&amp;A</span></div>
+          <div style="background:#0f172a;border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:center;grid-column:span 2;"><span style="font-size:18px;">📋</span><span class="t-h4" style="color:#FFE600;">Reports + Approval</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;">
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;color:#6B7280;"><span style="width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;"></span><span>Dashboard — 45 sec</span></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;color:#6B7280;"><span style="width:8px;height:8px;border-radius:50%;background:#3B82F6;display:inline-block;"></span><span>Upload — 45 sec</span></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;color:#6B7280;"><span style="width:8px;height:8px;border-radius:50%;background:#FFE600;display:inline-block;"></span><span>Data Review — 60 sec</span></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;color:#6B7280;"><span style="width:8px;height:8px;border-radius:50%;background:#F59E0B;display:inline-block;"></span><span>Q&amp;A — 45 sec</span></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;color:#6B7280;"><span style="width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;"></span><span>Reports — 30 sec</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SLIDE 11 — CLOSING  (~30 sec)
+══════════════════════════════════════ -->
+<div class="slide" id="s11" data-time="30" data-notes="To close — EY spends $1 million doing something a computer should do. We built the computer. It's live. It works. 433% ROI. $750K saved in Year 1. Built across PAS, Technology, Tax and Finance. CompAI is ready. The only question is how fast we scale it. Thank you.">
+  <div class="bg"></div>
+  <div class="ey-bar"><div class="ey-logo">EY</div><div class="ey-center">CompAI – HumanXTax · EY Olympiad 2026 Finals</div><div class="ey-right">11 / 11</div></div>
+
+  <div style="position:absolute;left:36px;right:36px;top:62px;bottom:42px;display:flex;border-radius:18px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,0.55);">
+    <!-- Dark left -->
+    <div style="flex:1;background:rgba(8,8,18,0.97);padding:60px 56px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,0.05);">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#FFE600;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:24px;">EY Olympiad 2026 · Finals</div>
+        <div style="font-size:22px;font-weight:400;color:rgba(255,255,255,0.65);line-height:1.75;max-width:500px;">
+          EY spends <span style="color:#fff;font-weight:700;">$1 million</span> doing something a computer should do.<br><br>
+          We built the computer.<br><br>
+          <span style="color:#FFE600;font-weight:700;">CompAI is ready.</span>
+        </div>
+      </div>
+      <div>
+        <div style="height:3px;width:56px;background:#FFE600;border-radius:2px;margin-bottom:22px;"></div>
+        <div style="font-size:24px;font-weight:700;color:#fff;line-height:1.5;margin-bottom:22px;">$750K saved annually.<br>Payback in 14 months.<br>Any client. Any country. Any scale.</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.28);line-height:2.0;">CompAI · HumanXTax Team<br>PAS Technology · Cross-SSL: Tax · Finance · HR · Technology</div>
+      </div>
+    </div>
+    <!-- White right -->
+    <div style="width:520px;flex-shrink:0;background:#fff;padding:48px 44px;display:flex;flex-direction:column;gap:14px;">
+      <div class="t-eyebrow">Why CompAI wins</div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
+        <div style="background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+          <span style="font-size:24px;flex-shrink:0;">🚀</span>
+          <div><div class="t-h4" style="margin-bottom:4px;">Working Prototype — Live Today</div><div class="t-small" style="font-size:13px;">Not slides. A product. 5 screens. Fully functional. Built in 12 weeks.</div></div>
+        </div>
+        <div style="background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+          <span style="font-size:24px;flex-shrink:0;">💡</span>
+          <div><div class="t-h4" style="margin-bottom:4px;">AI-First, Not RPA</div><div class="t-small" style="font-size:13px;">LLM semantic understanding. Adapts to any format. Learns from every batch.</div></div>
+        </div>
+        <div style="background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+          <span style="font-size:24px;flex-shrink:0;">📊</span>
+          <div><div class="t-h4" style="margin-bottom:4px;">433% ROI · $750K Year 1 Savings</div><div class="t-small" style="font-size:13px;">75% fewer hours. 99.5% accuracy. 100% audit compliance.</div></div>
+        </div>
+        <div style="background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+          <span style="font-size:24px;flex-shrink:0;">🤝</span>
+          <div><div class="t-h4" style="margin-bottom:4px;">True Cross-SSL. Four service lines. Three countries.</div><div class="t-small" style="font-size:13px;">PAS · Technology · Tax · Finance. One shared backlog.</div></div>
+        </div>
+      </div>
+      <div style="background:#0f172a;border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:18px;">🔗</span>
+        <div>
+          <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px;">Live Demo</div>
+          <div style="font-size:13px;font-weight:700;color:#FFE600;">rorosuperman.github.io/CompAI-Prototype/#</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ey-foot"><span class="fl">EY Olympiad 2026 Finals · 23 March 2026</span><span class="fr">CONFIDENTIAL</span></div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- SPEAKER NOTES PANEL -->
+<div id="notes-panel">
+  <div class="notes-header">
+    <div class="notes-label">🎤 Speaker Notes</div>
+    <div id="notes-timer" class="notes-timer"></div>
+  </div>
+  <div id="notes-text" class="notes-text"></div>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="nav">
+  <button onclick="go(cur-1)">←</button>
+  <div id="dots" style="display:flex;gap:5px;align-items:center;"></div>
+  <div class="nctr" id="ctr">1 / 11</div>
+  <button onclick="go(cur+1)">→</button>
+  <button class="nbtn-notes" id="notes-btn" onclick="toggleNotes()">NOTES</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const n = slides.length;
+let cur = 0;
+let notesVisible = false;
+
+// Timing data (seconds per slide)
+const timings = [60,75,75,75,60,60,60,45,45,20,30];
+const cumTimes = [];
+let acc = 0;
+timings.forEach(t => { acc += t; cumTimes.push(acc); });
+const totalSec = acc; // ~605 sec ≈ ~10 min
+
+function fmt(s) {
+  const m = Math.floor(s/60);
+  const sec = s % 60;
+  return `${m}:${String(sec).padStart(2,'0')}`;
+}
+
+function scale() {
+  const s = Math.min(window.innerWidth/1600, (window.innerHeight - (notesVisible ? 200 : 0)) / 900);
+  slides.forEach(sl => {
+    sl.style.transform = `scale(${s})`;
+    sl.style.left = `${(window.innerWidth - 1600*s) / 2}px`;
+    sl.style.top = `${(window.innerHeight - (notesVisible ? 200 : 0) - 900*s) / 2}px`;
+  });
+}
+
+function buildDots() {
+  const d = document.getElementById('dots');
+  d.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'ndot' + (i === 0 ? ' on' : '');
+    dot.onclick = () => go(i);
+    d.appendChild(dot);
+  }
+}
+
+function updateNotes() {
+  const sl = slides[cur];
+  const notes = sl.getAttribute('data-notes') || '';
+  const time = parseInt(sl.getAttribute('data-time') || 0);
+  const prevTime = cur > 0 ? cumTimes[cur-1] : 0;
+  const panel = document.getElementById('notes-panel');
+  document.getElementById('notes-text').innerHTML = notes
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  document.getElementById('notes-timer').textContent =
+    `⏱ This slide: ~${time}s · Start at: ${fmt(prevTime)} · End at: ${fmt(cumTimes[cur])} · Total deck: ~${fmt(totalSec)}`;
+}
+
+function go(i) {
+  slides[cur].classList.remove('active');
+  document.querySelectorAll('.ndot')[cur].classList.remove('on');
+  cur = Math.max(0, Math.min(i, n-1));
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.ndot')[cur].classList.add('on');
+  document.getElementById('ctr').textContent = `${cur+1} / ${n}`;
+  updateNotes();
+}
+
+function toggleNotes() {
+  notesVisible = !notesVisible;
+  const panel = document.getElementById('notes-panel');
+  const btn = document.getElementById('notes-btn');
+  if (notesVisible) { panel.classList.add('show'); btn.classList.add('on'); }
+  else { panel.classList.remove('show'); btn.classList.remove('on'); }
+  scale();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') go(cur+1);
+  if (e.key === 'ArrowLeft') go(cur-1);
+  if (e.key === 'n' || e.key === 'N') toggleNotes();
+});
+
+window.addEventListener('resize', scale);
+window.addEventListener('load', () => {
+  buildDots(); scale(); slides[0].classList.add('active'); updateNotes();
+});
+</script>
+</body>
+</html>
